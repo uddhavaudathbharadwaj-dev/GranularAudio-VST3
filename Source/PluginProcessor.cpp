@@ -2,14 +2,9 @@
 #include "PluginEditor.h"
 
 GranularAudioProcessor::GranularAudioProcessor()
-#if JucePlugin_IsSynth
-    : juce::AudioProcessor(BusesProperties()
-          .withOutput("Output", juce::AudioChannelSet::stereo(), true))
-#else
     : juce::AudioProcessor(BusesProperties()
           .withInput("Input", juce::AudioChannelSet::stereo(), true)
           .withOutput("Output", juce::AudioChannelSet::stereo(), true))
-#endif
 {
 }
 
@@ -29,12 +24,7 @@ bool GranularAudioProcessor::isBusesLayoutSupported(const BusesLayout& layouts) 
         && output != juce::AudioChannelSet::stereo())
         return false;
 
-#if ! JucePlugin_IsSynth
-    if (layouts.getMainInputChannelSet() != output)
-        return false;
-#endif
-
-    return true;
+    return layouts.getMainInputChannelSet() == output;
 }
 
 void GranularAudioProcessor::processBlock(
@@ -42,23 +32,16 @@ void GranularAudioProcessor::processBlock(
     juce::MidiBuffer& midiMessages)
 {
     juce::ScopedNoDenormals noDenormals;
-
-#if JucePlugin_IsSynth
-    // The instrument is intentionally silent in this foundation build.
-    // MIDI-triggered granular playback will be added in a later milestone.
-    buffer.clear();
-#else
-    // The effect currently passes its input audio through unchanged.
-    // Granular processing will replace this in a later milestone.
     juce::ignoreUnused(midiMessages);
 
+    // The effect currently passes its input audio through unchanged.
+    // Granular processing will replace this in a later milestone.
     for (int channel = getTotalNumInputChannels();
          channel < getTotalNumOutputChannels();
          ++channel)
     {
         buffer.clear(channel, 0, buffer.getNumSamples());
     }
-#endif
 }
 
 juce::AudioProcessorEditor* GranularAudioProcessor::createEditor()
@@ -78,17 +61,17 @@ const juce::String GranularAudioProcessor::getName() const
 
 bool GranularAudioProcessor::acceptsMidi() const
 {
-    return JucePlugin_WantsMidiInput;
+    return false;
 }
 
 bool GranularAudioProcessor::producesMidi() const
 {
-    return JucePlugin_ProducesMidiOutput;
+    return false;
 }
 
 bool GranularAudioProcessor::isMidiEffect() const
 {
-    return JucePlugin_IsMidiEffect;
+    return false;
 }
 
 double GranularAudioProcessor::getTailLengthSeconds() const
