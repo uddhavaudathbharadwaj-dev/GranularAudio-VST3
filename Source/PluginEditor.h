@@ -41,7 +41,6 @@ private:
     juce::Label motionHeading;
     juce::Label outputHeading;
 
-    juce::ComboBox modeSelector;
     juce::ComboBox presetSelector;
     juce::ComboBox motionSelector;
 
