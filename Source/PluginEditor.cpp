@@ -142,6 +142,8 @@ GranularAudioEditor::GranularAudioEditor(GranularAudioProcessor& processor)
     motionSelector.setColour(juce::ComboBox::outlineColourId, borderColour);
 
     setupKnob(knobs[0], knobLabels[0], "SIZE", 5.0, 500.0, 80.0);
+    grainSizeAttachment = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(
+        processor.parameters, "GRAIN_SIZE", knobs[0]);
     setupKnob(knobs[1], knobLabels[1], "DENSITY", 1.0, 100.0, 45.0);
     setupKnob(knobs[2], knobLabels[2], "PITCH", -24.0, 24.0, 0.0);
     setupKnob(knobs[3], knobLabels[3], "DEPTH", 0.0, 100.0, 35.0);
