@@ -48,6 +48,7 @@ private:
     std::array<juce::Label, 7> knobLabels;
 
     CharacterPad characterPad;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> grainSizeAttachment;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(GranularAudioEditor)
 };
