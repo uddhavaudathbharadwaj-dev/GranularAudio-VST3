@@ -1,0 +1,32 @@
+name: Windows VST3 Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build both VST3 plugins
+        run: cmake --build build --config Release --parallel
+
+      - name: Upload VST3 plugins
+        uses: actions/upload-artifact@v4
+        with:
+          name: GranularAudio-Windows-VST3
+          path: |
+            build/GranularAudioFX_artefacts/Release/VST3
+            build/GranularAudioInstrument_artefacts/Release/VST3
+          if-no-files-found: error
+          retention-days: 14
