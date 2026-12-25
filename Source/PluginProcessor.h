@@ -51,6 +51,7 @@ private:
 
     std::vector<std::vector<float>> captureBuffer;
     std::array<Grain, maximumGrains> grains {};
+    juce::Random randomGenerator;
     int captureWritePosition = 0;
     int samplesUntilNextGrain = 0;
     int captureBufferLength = 0;
