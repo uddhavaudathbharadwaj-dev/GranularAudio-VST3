@@ -13,7 +13,7 @@ namespace
 
 CharacterPad::CharacterPad()
 {
-    setMouseCursor(juce::MouseCursor::Crosshair);
+    setMouseCursor(juce::MouseCursor::PointingHandCursor);
 }
 
 void CharacterPad::paint(juce::Graphics& g)
