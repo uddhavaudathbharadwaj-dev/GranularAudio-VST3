@@ -42,6 +42,7 @@ void GranularAudioProcessor::prepareToPlay(double sampleRate, int)
 
     captureWritePosition = 0;
     samplesUntilNextGrain = 0;
+    randomGenerator.setSeedRandomly();
     for (auto& grain : grains)
         grain = {};
 }
@@ -83,13 +84,14 @@ void GranularAudioProcessor::processBlock(
         return;
 
     const float grainSizeMs = grainSizeParameter->load();
-    const int grainLength = juce::jlimit(
+    const int maximumGrainLength = juce::jlimit(
         1,
         captureBufferLength - safetyDelaySamples - 1,
         (int) std::round(currentSampleRate * (double) grainSizeMs * 0.001));
+    const int minimumGrainLength = juce::jmax(1, maximumGrainLength / 2);
 
-    // Four overlapping grains at a time. Density will become its own control later.
-    const int spawnInterval = juce::jmax(1, grainLength / 4);
+    // Spawn cadence is based on the maximum size; each grain gets its own random duration.
+    const int spawnInterval = juce::jmax(1, maximumGrainLength / 4);
 
     for (int sample = 0; sample < numberOfSamples; ++sample)
     {
@@ -107,10 +109,14 @@ void GranularAudioProcessor::processBlock(
             {
                 if (!grain.active)
                 {
+                    const int durationRange = maximumGrainLength - minimumGrainLength + 1;
+                    const int randomizedGrainLength =
+                        minimumGrainLength + randomGenerator.nextInt(durationRange);
+
                     grain.active = true;
                     grain.age = 0;
-                    grain.length = grainLength;
-                    grain.startPosition = captureWritePosition - grainLength - safetyDelaySamples;
+                    grain.length = randomizedGrainLength;
+                    grain.startPosition = captureWritePosition - randomizedGrainLength - safetyDelaySamples;
                     while (grain.startPosition < 0)
                         grain.startPosition += captureBufferLength;
                     grain.startPosition %= captureBufferLength;
