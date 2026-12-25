@@ -106,7 +106,7 @@ GranularAudioEditor::GranularAudioEditor(GranularAudioProcessor& processor)
     titleLabel.setFont(juce::Font(19.0f, juce::Font::bold));
     titleLabel.setColour(juce::Label::textColourId, textColour);
 
-    subtitleLabel.setText("GRANULAR SYNTHESIS", juce::dontSendNotification);
+    subtitleLabel.setText("GRANULAR AUDIO EFFECT", juce::dontSendNotification);
     subtitleLabel.setFont(juce::Font(10.0f, juce::Font::bold));
     subtitleLabel.setColour(juce::Label::textColourId, mutedColour);
 
@@ -124,13 +124,6 @@ GranularAudioEditor::GranularAudioEditor(GranularAudioProcessor& processor)
     setupHeading(grainHeading, "GRAIN");
     setupHeading(motionHeading, "MOTION");
     setupHeading(outputHeading, "OUTPUT");
-
-    modeSelector.addItem("EFFECT", 1);
-    modeSelector.addItem("INSTRUMENT", 2);
-    modeSelector.setSelectedId(1);
-    modeSelector.setColour(juce::ComboBox::backgroundColourId, panelColour);
-    modeSelector.setColour(juce::ComboBox::textColourId, textColour);
-    modeSelector.setColour(juce::ComboBox::outlineColourId, borderColour);
 
     presetSelector.addItem("Default Preset", 1);
     presetSelector.setSelectedId(1);
@@ -162,7 +155,6 @@ GranularAudioEditor::GranularAudioEditor(GranularAudioProcessor& processor)
     addAndMakeVisible(grainHeading);
     addAndMakeVisible(motionHeading);
     addAndMakeVisible(outputHeading);
-    addAndMakeVisible(modeSelector);
     addAndMakeVisible(presetSelector);
     addAndMakeVisible(motionSelector);
     addAndMakeVisible(characterPad);
@@ -221,7 +213,6 @@ void GranularAudioEditor::resized()
 
     titleLabel.setBounds(18, 8, 190, 25);
     subtitleLabel.setBounds(19, 31, 190, 16);
-    modeSelector.setBounds(getWidth() - 310, 13, 125, 28);
     presetSelector.setBounds(getWidth() - 192, 13, 174, 28);
 
     const int leftX = 20;
