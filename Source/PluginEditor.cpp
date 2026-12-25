@@ -2,13 +2,14 @@
 
 namespace
 {
-    const juce::Colour backgroundColour (0xff17191f);
-    const juce::Colour panelColour      (0xff20232c);
-    const juce::Colour borderColour     (0xff343946);
-    const juce::Colour textColour       (0xfff1f2f5);
-    const juce::Colour mutedColour      (0xff969dac);
-    const juce::Colour pinkColour       (0xffff68b5);
-    const juce::Colour blueColour       (0xff55aaff);
+    const juce::Colour backgroundColour (0xff201f1c);
+    const juce::Colour panelColour      (0xff292824);
+    const juce::Colour borderColour     (0xff48453e);
+    const juce::Colour textColour       (0xffeee9df);
+    const juce::Colour mutedColour      (0xffaaa395);
+    const juce::Colour pinkColour       (0xffd889a2);
+    const juce::Colour blueColour       (0xff83a5bd);
+    const juce::Colour knobColour       (0xffc5a477);
 }
 
 CharacterPad::CharacterPad()
@@ -22,10 +23,10 @@ void CharacterPad::paint(juce::Graphics& g)
     auto pad = area.reduced(5.0f);
 
     g.setColour(panelColour);
-    g.fillRoundedRectangle(pad, 14.0f);
+    g.fillRect(pad);
 
     g.setColour(borderColour);
-    g.drawRoundedRectangle(pad, 14.0f, 1.2f);
+    g.drawRect(pad, 1.2f);
 
     auto inner = pad.reduced(24.0f);
     const float midX = inner.getCentreX();
@@ -171,9 +172,9 @@ GranularAudioEditor::GranularAudioEditor(GranularAudioProcessor& processor)
     for (auto& label : knobLabels)
         addAndMakeVisible(label);
 
-    setSize(1100, 720);
+    setSize(900, 600);
     setResizable(true, true);
-    setResizeLimits(850, 600, 1600, 1100);
+    setResizeLimits(820, 560, 1400, 900);
 }
 
 void GranularAudioEditor::setupKnob(juce::Slider& slider, juce::Label& label,
@@ -189,7 +190,7 @@ void GranularAudioEditor::setupKnob(juce::Slider& slider, juce::Label& label,
     slider.setTextBoxStyle(juce::Slider::TextBoxBelow, false, 58, 16);
     slider.setRange(minimum, maximum, 0.1);
     slider.setValue(initial, juce::dontSendNotification);
-    slider.setColour(juce::Slider::rotarySliderFillColourId, pinkColour);
+    slider.setColour(juce::Slider::rotarySliderFillColourId, knobColour);
     slider.setColour(juce::Slider::rotarySliderOutlineColourId, borderColour);
     slider.setColour(juce::Slider::thumbColourId, textColour);
     slider.setColour(juce::Slider::textBoxTextColourId, textColour);
@@ -202,8 +203,7 @@ void GranularAudioEditor::paint(juce::Graphics& g)
     g.fillAll(backgroundColour);
 
     g.setColour(panelColour);
-    g.fillRoundedRectangle(12.0f, 66.0f, 250.0f,
-                           (float)getHeight() - 78.0f, 12.0f);
+    g.fillRect(12.0f, 66.0f, 250.0f, (float)getHeight() - 78.0f);
 
     g.setColour(borderColour);
     g.drawLine(0.0f, 56.0f, (float)getWidth(), 56.0f, 1.0f);
@@ -221,40 +221,39 @@ void GranularAudioEditor::resized()
 
     titleLabel.setBounds(18, 8, 190, 25);
     subtitleLabel.setBounds(19, 31, 190, 16);
-    modeSelector.setBounds(getWidth() - 330, 13, 125, 28);
+    modeSelector.setBounds(getWidth() - 310, 13, 125, 28);
     presetSelector.setBounds(getWidth() - 192, 13, 174, 28);
 
     const int leftX = 20;
     const int leftWidth = 234;
-    controlsHeading.setBounds(leftX, 74, leftWidth, 20);
+    controlsHeading.setBounds(leftX, 72, leftWidth, 18);
 
     const int knobWidth = 108;
-    const int knobHeight = 104;
     const int col1 = leftX;
     const int col2 = leftX + 122;
 
-    grainHeading.setBounds(leftX, 101, leftWidth, 16);
-    const int grainY = 116;
+    grainHeading.setBounds(leftX, 96, leftWidth, 16);
+    const int grainY = 112;
     for (int i = 0; i < 3; ++i)
     {
         const int x = (i == 0) ? col1 : (i == 1 ? col2 : col1 + 61);
-        const int y = grainY + (i == 2 ? 102 : 0);
-        knobs[(size_t)i].setBounds(x, y + 13, knobWidth, 84);
-        knobLabels[(size_t)i].setBounds(x, y, knobWidth, 16);
+        const int y = grainY + (i == 2 ? 91 : 0);
+        knobs[(size_t)i].setBounds(x, y + 13, knobWidth, 72);
+        knobLabels[(size_t)i].setBounds(x, y, knobWidth, 15);
     }
 
-    motionHeading.setBounds(leftX, 330, leftWidth, 16);
-    knobs[3].setBounds(col1, 345, knobWidth, knobHeight - 15);
-    knobLabels[3].setBounds(col1, 345, knobWidth, 16);
-    knobs[4].setBounds(col2, 345, knobWidth, knobHeight - 15);
-    knobLabels[4].setBounds(col2, 345, knobWidth, 16);
-    motionSelector.setBounds(leftX + 4, 457, leftWidth - 8, 26);
+    motionHeading.setBounds(leftX, 292, leftWidth, 16);
+    knobs[3].setBounds(col1, 307, knobWidth, 76);
+    knobLabels[3].setBounds(col1, 307, knobWidth, 15);
+    knobs[4].setBounds(col2, 307, knobWidth, 76);
+    knobLabels[4].setBounds(col2, 307, knobWidth, 15);
+    motionSelector.setBounds(leftX + 4, 391, leftWidth - 8, 25);
 
-    outputHeading.setBounds(leftX, 500, leftWidth, 16);
-    knobs[5].setBounds(col1, 515, knobWidth, knobHeight - 15);
-    knobLabels[5].setBounds(col1, 515, knobWidth, 16);
-    knobs[6].setBounds(col2, 515, knobWidth, knobHeight - 15);
-    knobLabels[6].setBounds(col2, 515, knobWidth, 16);
+    outputHeading.setBounds(leftX, 430, leftWidth, 16);
+    knobs[5].setBounds(col1, 445, knobWidth, 76);
+    knobLabels[5].setBounds(col1, 445, knobWidth, 15);
+    knobs[6].setBounds(col2, 445, knobWidth, 76);
+    knobLabels[6].setBounds(col2, 445, knobWidth, 15);
 
     auto rightArea = bounds.withTrimmedLeft(286).withTrimmedTop(88).reduced(12, 8);
     const int padSize = juce::jmax(200, juce::jmin(rightArea.getWidth(), rightArea.getHeight()));
